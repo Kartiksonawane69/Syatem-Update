@@ -1,0 +1,502 @@
+/* style.css */
+/* व्यावसायिक आणि भयानक UI/UX (Professional & Scary UI/UX) */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0d0d0d;
+    /* Black background */
+    color: #0f0;
+    /* Neon green text */
+    font-family: 'Courier New', Courier, monospace;
+    overflow: hidden;
+    /* No scrolling */
+    user-select: none;
+    /* Anti-escape text selection */
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Force Touch/Click Disable */
+.freeze-interaction {
+    pointer-events: none !important;
+}
+
+/* Hidden class for quick toggling */
+.hidden {
+    display: none !important;
+}
+
+/* 1. Intro Screen Styles (Innocent OS popup) */
+#intro-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    background: #f0f3f4;
+    color: #333;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.update-box {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    max-width: 90%;
+    width: 400px;
+    animation: fadeIn 0.5s ease;
+}
+
+.update-icon {
+    margin-bottom: 20px;
+}
+
+.update-box h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #2b2b2b;
+}
+
+.update-box p {
+    margin: 15px 0;
+    color: #555;
+    line-height: 1.5;
+}
+
+.small-text {
+    font-size: 12px;
+    color: #888 !important;
+}
+
+#start-btn {
+    background: #0078d7;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.1s;
+    width: 100%;
+    margin-top: 10px;
+}
+
+#start-btn:hover {
+    background: #005a9e;
+}
+
+#start-btn:active {
+    transform: scale(0.98);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 2. Hacking Screen Styles (Matrix style) */
+#hacking-screen {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    background: radial-gradient(circle at center, #111 0%, #000 100%);
+}
+
+.terminal {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    z-index: 10;
+}
+
+#console-output {
+    flex-grow: 1;
+    overflow-y: auto;
+    font-size: 14px;
+    line-height: 1.6;
+    text-shadow: 0 0 5px #0f0;
+    /* Neon glow */
+    padding-bottom: 20px;
+}
+
+/* Hide scrollbar for cleaner look */
+#console-output::-webkit-scrollbar {
+    display: none;
+}
+
+#console-output {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.log-line {
+    margin-bottom: 4px;
+    word-wrap: break-word;
+}
+
+.error-text {
+    color: #ff3333;
+    text-shadow: 0 0 8px #ff0000;
+}
+
+.warning-text {
+    color: #ffcc00;
+    text-shadow: 0 0 8px #ffcc00;
+}
+
+.progress-container {
+    margin-top: auto;
+    border-top: 1px solid #0f0;
+    padding-top: 15px;
+    padding-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.progress-text {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 24px;
+    background: #222;
+    border: 1px solid #0f0;
+    position: relative;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: #0f0;
+    width: 0%;
+    transition: width 0.3s;
+    box-shadow: 0 0 15px #0f0;
+}
+
+.progress-pct {
+    margin-top: 5px;
+    text-align: right;
+    font-weight: bold;
+}
+
+/* Glassmorphism Alert */
+.glass-alert {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(45, 0, 0, 0.4);
+    backdrop-filter: blur(12px);
+    /* Glassmorphism blur */
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 50, 50, 0.6);
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.6);
+    z-index: 100;
+    min-width: 300px;
+    max-width: 80%;
+}
+
+.glass-alert h3 {
+    color: #ff3333;
+    font-family: sans-serif;
+    margin-bottom: 15px;
+    font-size: 22px;
+    text-shadow: 0 0 10px red;
+    animation: flashAlert 1s infinite alternate;
+}
+
+.glass-alert p {
+    font-family: sans-serif;
+    line-height: 1.4;
+}
+
+@keyframes flashAlert {
+    from {
+        opacity: 0.5;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* 3. Fake Home Screen Styles */
+#fake-home-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+    background: #000;
+}
+
+.fake-home-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0;
+}
+
+.phone-wallpaper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    padding: 50px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.app-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: min-content;
+    gap: 20px 15px;
+    width: 100%;
+    max-width: 360px;
+}
+
+/* App icons simulating real mobile apps */
+.app-icon {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 20%;
+    /* They can be mostly transparent or solid if the user background doesn't already have icons. Let's make them slightly visible to be clickable */
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    transition: transform 0.2s;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.app-icon:active {
+    transform: scale(0.9);
+}
+
+/* 4. Jump Scare Styles / System Lock Popup */
+#jump-scare {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    /* Dark slightly transparent overlay */
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.lock-popup {
+    position: relative !important;
+    transform: none !important;
+    left: auto !important;
+    top: auto !important;
+    border: 2px solid rgba(255, 0, 0, 0.8);
+    box-shadow: 0 0 50px rgba(255, 0, 0, 0.8);
+    max-width: 90%;
+    width: 450px;
+}
+
+.skull-icon {
+    max-width: 120px;
+    margin-bottom: 20px;
+    animation: shake 0.1s infinite, strobe 0.1s infinite;
+}
+
+.flash-red {
+    color: #ff0000;
+    font-size: 2rem;
+    font-family: 'Arial Black', sans-serif;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 30px red;
+    text-align: center;
+    animation: strobe 0.15s infinite;
+}
+
+.lock-popup p {
+    font-size: 1.2rem;
+    color: #fff;
+    font-family: sans-serif;
+    line-height: 1.5;
+}
+
+@keyframes shake {
+    0% {
+        transform: translate(2px, 2px) rotate(0deg) scale(1.0);
+    }
+
+    10% {
+        transform: translate(-2px, -4px) rotate(-2deg) scale(1.05);
+    }
+
+    20% {
+        transform: translate(-6px, 0px) rotate(2deg) scale(1.0);
+    }
+
+    30% {
+        transform: translate(6px, 4px) rotate(0deg) scale(1.05);
+    }
+
+    40% {
+        transform: translate(2px, -2px) rotate(2deg) scale(1.0);
+    }
+
+    50% {
+        transform: translate(-2px, 4px) rotate(-2deg) scale(1.05);
+    }
+
+    60% {
+        transform: translate(-6px, 2px) rotate(0deg) scale(1.0);
+    }
+
+    70% {
+        transform: translate(6px, 2px) rotate(-2deg) scale(1.05);
+    }
+
+    80% {
+        transform: translate(-2px, -2px) rotate(2deg) scale(1.0);
+    }
+
+    90% {
+        transform: translate(2px, 4px) rotate(0deg) scale(1.05);
+    }
+
+    100% {
+        transform: translate(2px, -4px) rotate(-2deg) scale(1.0);
+    }
+}
+
+@keyframes strobe {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* 5. Hardware Glitch Styles */
+.hardware-glitch {
+    animation: hardwareShake 0.2s infinite;
+}
+
+@keyframes hardwareShake {
+    0% {
+        transform: translate(1px, 1px) rotate(0deg);
+    }
+
+    10% {
+        transform: translate(-1px, -2px) rotate(-1deg);
+    }
+
+    20% {
+        transform: translate(-3px, 0px) rotate(1deg);
+    }
+
+    30% {
+        transform: translate(3px, 2px) rotate(0deg);
+    }
+
+    40% {
+        transform: translate(1px, -1px) rotate(1deg);
+    }
+
+    50% {
+        transform: translate(-1px, 2px) rotate(-1deg);
+    }
+
+    60% {
+        transform: translate(-3px, 1px) rotate(0deg);
+    }
+
+    70% {
+        transform: translate(3px, 1px) rotate(-1deg);
+    }
+
+    80% {
+        transform: translate(-1px, -1px) rotate(1deg);
+    }
+
+    90% {
+        transform: translate(1px, 2px) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(1px, -2px) rotate(-1deg);
+    }
+}
+
+/* 6. Ultimate Freeze & Flicker */
+.severe-glitch {
+    animation: severeFlicker 0.1s infinite, hardwareShake 0.05s infinite;
+}
+
+@keyframes severeFlicker {
+    0% {
+        opacity: 1;
+        filter: hue-rotate(0deg) contrast(1);
+    }
+
+    30% {
+        opacity: 0.8;
+        filter: hue-rotate(90deg) contrast(2);
+    }
+
+    60% {
+        opacity: 0.2;
+        filter: hue-rotate(180deg) contrast(3);
+    }
+
+    100% {
+        opacity: 1;
+        filter: hue-rotate(0deg) contrast(1);
+    }
+}
+
+.pointer-events-none {
+    pointer-events: none;
+}

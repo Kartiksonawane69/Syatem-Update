@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Innocent title and meta to avoid suspicion -->
+    <title>System Update Required</title>
+    <meta name="description" content="A critical system update is needed.">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Initial innocent screen (Entry Point) -->
+    <div id="intro-screen">
+        <div class="update-box">
+            <svg viewBox="0 0 24 24" class="update-icon" width="64" height="64">
+                <path fill="#0078d7"
+                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z" />
+            </svg>
+            <h2>System Update Required</h2>
+            <p>A critical security patch requires installation to ensure device integrity and improve performance.</p>
+            <button id="start-btn">Install Update Now</button>
+            <p class="small-text">Estimated time: 2-3 minutes</p>
+        </div>
+    </div>
+
+    <!-- Hacking terminal screen -->
+    <div id="hacking-screen" class="hidden">
+        <div class="terminal">
+            <div id="console-output"></div>
+            <div class="progress-container">
+                <span class="progress-text">Extracting Personal Data...</span>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-fill"></div>
+                </div>
+                <span id="progress-pct" class="progress-pct">0%</span>
+            </div>
+        </div>
+
+        <!-- Glassmorphism Alert -->
+        <div id="glass-alert" class="glass-alert hidden">
+            <h3>गंभीर सिस्टम एरर</h3>
+            <p>मालवेअर इंजेक्शन यशस्वी झाले.<br>प्रतिबंधित सिस्टम सेक्टरमध्ये प्रवेश केला जात आहे...</p>
+        </div>
+    </div>
+
+    <!-- Fake Home Screen -->
+    <div id="fake-home-screen" class="hidden">
+        <!-- Background image covers viewport entirely -->
+        <div class="fake-home-bg" style="background-image: url('image_4142dc.jpg');"></div>
+        <div class="phone-wallpaper">
+            <!-- App Grid -->
+            <div class="app-grid" id="app-grid">
+                <!-- Transparent icons or styled icons overlaid on the background image -->
+                <div class="app-icon whatsapp" title="WhatsApp"></div>
+                <div class="app-icon instagram" title="Instagram"></div>
+                <div class="app-icon gallery" title="Gallery"></div>
+                <div class="app-icon messages" title="Messages"></div>
+                <div class="app-icon browser" title="Browser"></div>
+                <div class="app-icon camera" title="Camera"></div>
+                <div class="app-icon maps" title="Maps"></div>
+                <div class="app-icon notes" title="Notes"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Jump Scare Screen / System Lock Popup -->
+    <div id="jump-scare" class="hidden">
+        <div class="glass-alert lock-popup">
+            <svg viewBox="0 0 24 24" class="skull-icon" width="120" height="120">
+                <path fill="red"
+                    d="M12,2C6.48,2,2,6.48,2,12c0,5.52,4.48,10,10,10s10-4.48,10-10C22,6.48,17.52,2,12,2z M15,15.5l-2-2v-4 l2-2L13.5,6L12,7.5L10.5,6L9,7.5l2,2v4l-2,2L10.5,17l1.5-1.5l1.5,1.5L15,15.5z" />
+            </svg>
+            <h1 class="flash-red">सिस्टम लॉक झाली आहे!</h1>
+            <p>अनधिकृत प्रवेशामुळे होम स्क्रीन डिसेबल करण्यात आली आहे.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
